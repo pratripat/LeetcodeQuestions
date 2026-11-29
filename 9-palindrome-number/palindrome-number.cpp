@@ -1,15 +1,16 @@
 class Solution {
 public:
     bool isPalindrome(int x) {
-        string s = to_string(x);
-        
-        int i = 0, j = s.size()-1;
-        while (i < j) {
-            if (s[i] == s[j]) {
-                i++; j--;
-            } else break;
+        if(x < 0) return false;
+
+        int original = x;
+        long long rev = 0;
+
+        while(x > 0) {
+            rev = rev*10 + x%10;
+            x /= 10;
         }
 
-        return (i >= j);
+        return original == rev;
     }
 };
