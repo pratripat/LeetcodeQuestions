@@ -1,33 +1,30 @@
 class Cashier {
 public:
-    int c;
-    int n;
-    double dsc;
-    unordered_map<int, int> getamount;
+    int n, discount, cnt = 0;
+    unordered_map<int, int> mp;
 
-    Cashier(int m, int discount, vector<int>& products, vector<int>& prices) {
-        c = 1;
-        n = m;
-        dsc = discount * 0.01;
-        getamount.clear();
+    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) {
+        this->n = n;
+        this->discount = discount;
+
         for (int i = 0; i < products.size(); i++) {
-            getamount[products[i]] = prices[i];
+            mp[products[i]] = prices[i];
         }
     }
-    
+
     double getBill(vector<int> product, vector<int> amount) {
-        double cost = 0;
+        cnt++;
+        double sum = 0;
+
         for (int i = 0; i < product.size(); i++) {
-            cost += 1LL * amount[i] * getamount[product[i]];
+            sum += 1LL * mp[product[i]] * amount[i];
         }
 
-        if (c == n) {
-            cost -= cost * dsc;
-            c = 0;
+        if (cnt % n == 0) {
+            sum = sum * (100 - discount) / 100.0;
         }
-        
-        c++;
-        return cost;
+
+        return sum;
     }
 };
 
