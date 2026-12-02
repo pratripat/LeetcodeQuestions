@@ -34,19 +34,18 @@ public:
         totalsets--;
     }
 
-    vector<vector<int>> getsets() {
-        unordered_map<int, vector<int>> sets;
+    unordered_map<int, string> getsets(string& s) {
+        unordered_map<int, string> sets;
 
         for (int i = 0; i < n; i++) {
-            sets[getparent(i)].push_back(i);
+            sets[getparent(i)].push_back(s[i]);
         }
 
-        vector<vector<int>> vsets;
-        for (const auto& [p, nodes] : sets) {
-            vsets.push_back(nodes);
+        for (int i = 0; i < sets.size(); i++) {
+            sort(sets[i].begin(), sets[i].end());
         }
 
-        return vsets;
+        return sets;
     }
 };
 
@@ -60,19 +59,13 @@ public:
             uf.merge(pair[0], pair[1]);
         }
 
-        vector<vector<int>> sets = uf.getsets();
+        unordered_map<int, string> sets = uf.getsets(s);
         string ans = s;
-        string cpy;
-        for (vector<int> set : sets) {
-            cpy.clear();
-            for (int i : set) {
-                cpy.push_back(s[i]);
-            }
-            sort(cpy.begin(), cpy.end());
-
-            for (int i = 0; i < set.size(); i++) {
-                ans[set[i]] = cpy[i];
-            }
+        int p;
+        for (int i = n-1; i >= 0; i--) {
+            p = uf.getparent(i);
+            ans[i] = sets[p].back();
+            sets[p].pop_back();
         }
 
         return ans;
