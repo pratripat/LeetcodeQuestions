@@ -5,6 +5,7 @@ public:
     int totalsets;
     int n;
 
+    // O(N)
     UnionFind(int n) {
         this->n = n;
         totalsets = n;
@@ -14,11 +15,13 @@ public:
         for (int i = 0; i < n; i++) parent[i] = i;
     }
 
+    // O(a(N))
     int getparent(int u) {
         if (parent[u] == u) return u;
         return parent[u] = getparent(parent[u]);
     }
 
+    // O(a(N))
     void merge(int u, int v) {
         int pu = getparent(u);
         int pv = getparent(v);
@@ -34,6 +37,7 @@ public:
         totalsets--;
     }
 
+    // O(N + NlogN) -> O(NlogN)
     unordered_map<int, string> getsets(string& s) {
         unordered_map<int, string> sets;
 
@@ -53,15 +57,21 @@ class Solution {
 public:
     string smallestStringWithSwaps(string s, vector<vector<int>>& pairs) {
         int n = s.size();
+
+        // O(N)
         UnionFind uf(n);
 
+        // O(Ma(N))
         for (vector<int> pair : pairs) {
             uf.merge(pair[0], pair[1]);
         }
 
+        // O(NlogN)
         unordered_map<int, string> sets = uf.getsets(s);
         string ans = s;
         int p;
+
+        // O(N)
         for (int i = n-1; i >= 0; i--) {
             p = uf.getparent(i);
             ans[i] = sets[p].back();
