@@ -1,23 +1,16 @@
 class Solution {
 public:
     string resultingString(string s) {
-        stack<int> st;
+        string ans; 
         for (char c : s) {
-            int a = c - 'a';
-            if (!st.empty()) {
-                int b = st.top();
-                if (abs(b - a) == 1 || abs(b - a) == 25) {
-                    st.pop();
+            if (!ans.empty()) {
+                int d = abs(ans.back() - c);
+                if (d == 1 || d == 25) {
+                    ans.pop_back();
                     continue;
                 }
             }
-            st.push(a);
-        }
-        string ans(st.size(), '.');
-        int i = st.size() - 1;
-        while (!st.empty()) {
-            ans[i--] = 'a'+st.top();
-            st.pop();
+            ans.push_back(c);
         }
         return ans;
     }
