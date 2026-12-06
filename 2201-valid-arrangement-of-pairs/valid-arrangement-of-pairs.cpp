@@ -1,8 +1,12 @@
 class Solution {
 public:
     vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
+        int n = pairs.size();
+
         unordered_map<int, vector<int>> adj;
         unordered_map<int, int> deg;
+        adj.reserve(n*2);
+        deg.reserve(n*2);
         
         for (const auto& pair : pairs) {
             adj[pair[0]].push_back(pair[1]);
@@ -19,6 +23,7 @@ public:
         }
 
         vector<int> eulerian;
+        eulerian.reserve(n + 1);
         stack<int> st;
         st.push(startnode);
         while (!st.empty()) {
