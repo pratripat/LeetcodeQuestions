@@ -19,18 +19,18 @@ public:
         }
 
         vector<int> eulerian;
-        vector<int> st;
-        st.push_back(startnode);
+        stack<int> st;
+        st.push(startnode);
         while (!st.empty()) {
-            int node = st.back();
+            int node = st.top();
             auto& out = adj[node];
             if (!out.empty()) {
                 int adjnode = out.back();
                 out.pop_back();
-                st.push_back(adjnode);
+                st.push(adjnode);
             } else {
                 eulerian.push_back(node);
-                st.pop_back();
+                st.pop();
             }
         }
 
