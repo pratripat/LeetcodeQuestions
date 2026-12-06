@@ -1,47 +1,42 @@
 class Solution {
 public:
     vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
-        int n = pairs.size();
-
-        unordered_map<int, deque<int>> adj;
-        unordered_map<int, int> indegree, outdegree;
-
+        unordered_map<int, vector<int>> adj;
+        unordered_map<int, int> deg;
+        
         for (const auto& pair : pairs) {
             adj[pair[0]].push_back(pair[1]);
-            indegree[pair[1]]++;
-            outdegree[pair[0]]++;
+            deg[pair[0]]++;
+            deg[pair[1]]--;
         }
 
-        vector<int> eulerian;
-
-        function<void(int)> visit = [&](int node) {
-            while (!adj[node].empty()) {
-                int adjnode = adj[node].front();
-                adj[node].pop_front();
-                visit(adjnode);
-            }
-            eulerian.push_back(node);
-        };
-
-        int startnode = -1;
-        for (const auto& [node, od] : outdegree) {
-            if (od - indegree[node] == 1) {
+        int startnode = pairs[0][0];
+        for (const auto& [node, d] : deg) {
+            if (d == 1) {
                 startnode = node;
                 break;
             }
         }
 
-        if (startnode == -1) {
-            startnode = pairs[0][0];
+        vector<int> eulerian;
+        vector<int> st;
+        st.push_back(startnode);
+        while (!st.empty()) {
+            int node = st.back();
+            auto& out = adj[node];
+            if (!out.empty()) {
+                int adjnode = out.back();
+                out.pop_back();
+                st.push_back(adjnode);
+            } else {
+                eulerian.push_back(node);
+                st.pop_back();
+            }
         }
 
-        visit(startnode);
-
-        reverse(eulerian.begin(), eulerian.end());
-
         vector<vector<int>> ans;
-        for (int i = 1; i < eulerian.size(); i++) {
-            ans.push_back({eulerian[i-1], eulerian[i]});
+        for (int i = eulerian.size()-1; i > 0; i--) {
+            ans.push_back({eulerian[i], eulerian[i-1]});
         }
 
         return ans;
