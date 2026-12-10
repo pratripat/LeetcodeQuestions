@@ -9,13 +9,16 @@ public:
         for (const auto& op : operations) {
             mpp[op[1]] = mpp[op[0]];
             mpp.erase(op[0]);
+            nums[mpp[op[1]]] = op[1];   
         }
 
-        vector<int> ans(nums.size());
-        for (const auto& [n, i] : mpp) {
-            ans[i] = n;
-        }
+        return nums;
 
-        return ans;
+        // vector<int> ans(nums.size());
+        // for (const auto& [n, i] : mpp) {
+        //     ans[i] = n;
+        // }
+
+        // return ans;
     }
 };
