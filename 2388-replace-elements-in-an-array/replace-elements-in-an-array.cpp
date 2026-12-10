@@ -8,8 +8,8 @@ public:
 
         for (const auto& op : operations) {
             mpp[op[1]] = mpp[op[0]];
+            nums[mpp[op[0]]] = op[1];
             mpp.erase(op[0]);
-            nums[mpp[op[1]]] = op[1];   
         }
 
         return nums;
