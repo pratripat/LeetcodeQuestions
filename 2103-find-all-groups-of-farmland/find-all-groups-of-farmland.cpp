@@ -22,14 +22,14 @@ public:
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < m; j++) {
                 if (land[i][j]) {
-                    int right = r(land, i, j+1);
-                    int bottom = b(land, i+1, j);
-                    rects.push_back({i, j, bottom, right});
-                    for (int y = i+1; y <= bottom; y++) {
-                        for (int x = j+1; x <= right; x++) {
+                    int y = i;
+                    int x = j;                    
+                    for (y = i; y < n && land[y][j]; y++) {
+                        for (x = j; x < m && land[y][x]; x++) {
                             land[y][x] = 0;
                         }
                     }
+                    rects.push_back({i, j, y-1, x-1});
                 }
             }
         }
